@@ -11,6 +11,58 @@ add-overlays = $(foreach o,$1,$(foreach b,$2,$(eval $(basename $b)-$(basename $o
 # see DTB_TYPES from scripts/Makefile.dtbinst and install_dtbs from build.config.msm.common
 #
 
+ifeq ($(CONFIG_MEIZU_DEVICE_DTBS), y)
+
+MEIZU21PRO_BASE_DTB += meizu21pro-pineapple-v1.dtb meizu21pro-pineapple-v2.dtb
+
+MEIZU21PRO_BOARDS += \
+	meizu21pro-overlay-00.dtbo \
+	meizu21pro-overlay-01.dtbo \
+	meizu21pro-overlay-02.dtbo \
+	meizu21pro-overlay-03.dtbo \
+	meizu21pro-overlay-04.dtbo \
+	meizu21pro-overlay-05.dtbo \
+	meizu21pro-overlay-06.dtbo \
+	meizu21pro-overlay-07.dtbo \
+	meizu21pro-overlay-08.dtbo \
+	meizu21pro-overlay-09.dtbo \
+	meizu21pro-overlay-10.dtbo \
+	meizu21pro-overlay-11.dtbo \
+	meizu21pro-overlay-12.dtbo \
+	meizu21pro-overlay-13.dtbo \
+	meizu21pro-overlay-14.dtbo \
+	meizu21pro-overlay-15.dtbo \
+	meizu21pro-overlay-16.dtbo \
+	meizu21pro-overlay-17.dtbo \
+	meizu21pro-overlay-18.dtbo \
+	meizu21pro-overlay-19.dtbo \
+	meizu21pro-overlay-20.dtbo \
+	meizu21pro-overlay-21.dtbo \
+	meizu21pro-overlay-22.dtbo \
+	meizu21pro-overlay-23.dtbo \
+	meizu21pro-overlay-24.dtbo \
+	meizu21pro-overlay-25.dtbo \
+	meizu21pro-overlay-26.dtbo \
+	meizu21pro-overlay-27.dtbo \
+	meizu21pro-overlay-28.dtbo \
+	meizu21pro-overlay-29.dtbo \
+	meizu21pro-overlay-30.dtbo \
+	meizu21pro-overlay-31.dtbo \
+	meizu21pro-overlay-32.dtbo \
+	meizu21pro-overlay-33.dtbo \
+	meizu21pro-overlay-34.dtbo \
+	meizu21pro-overlay-35.dtbo \
+	meizu21pro-overlay-36.dtbo \
+	meizu21pro-overlay-37.dtbo \
+	meizu21pro-overlay-38.dtbo \
+	meizu21pro-overlay-39.dtbo
+
+pineapple-dtb-$(CONFIG_ARCH_PINEAPPLE) += $(MEIZU21PRO_BASE_DTB) $(MEIZU21PRO_BOARDS)
+pineapple-overlays-dtb-$(CONFIG_ARCH_PINEAPPLE) += $(MEIZU21PRO_BASE_DTB) $(MEIZU21PRO_BOARDS)
+dtb-y += $(pineapple-dtb-y)
+
+else
+
 ifneq ($(CONFIG_ARCH_QTI_VM), y)
 
 PINEAPPLE_BASE_DTB += pineapple-v2.dtb pineapple-qcm.dtb
@@ -29,7 +81,6 @@ PINEAPPLE_BOARDS += \
 		 pineapple-dpm-overlay.dtbo \
 		 pineapplep-aim500-overlay.dtbo \
 		 pineapplep-aim500-v2-overlay.dtbo
-
 
 pineapple-dtb-$(CONFIG_ARCH_PINEAPPLE) += \
 	$(call add-overlays, $(PINEAPPLE_BOARDS) $(NOAPQ_PINEAPPLE_BOARDS),$(PINEAPPLE_BASE_DTB))\
@@ -762,7 +813,11 @@ sdmsteppeauto-overlays-dtb-$(CONFIG_ARCH_SA6155) += $(SA6155_BOARDS) $(SA6155P_B
 
 dtb-y += $(sdmsteppeauto-dtb-y)
 
+endif
+
 always-y        := $(dtb-y)
 subdir-y        := $(dts-dirs)
+ifneq ($(CONFIG_MEIZU_DEVICE_DTBS), y)
 subdir-y        += audio bt camera data display dsp eSE eva fingerprint graphics mm mmrm mm-sys nfc synx video wlan
+endif
 clean-files     := *.dtb *.dtbo

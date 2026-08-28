@@ -6,6 +6,9 @@ kernel_dtstree(
         [
             "Makefile",
             "qcom/Makefile",
+            "qcom/**/Kbuild",
+            "qcom/**/Makefile",
+            "qcom/**/config/*.mk",
             "qcom/**/*.dtsi",
             "qcom/**/*.dts",
             "bindings/**/*",
@@ -16,6 +19,10 @@ kernel_dtstree(
             "**/*.bazel",
             "**/*.bzl",
         ],
-    ),
+    ) + [
+        "//vendor/qcom/opensource/audio-kernel:audio_common_headers",
+        "//vendor/qcom/opensource/camera-kernel:camera_src_headers",
+        "//vendor/qcom/opensource/synx-kernel:dt-bindings/ipclite-signals.h",
+    ],
     visibility = ["//visibility:public"],
 )
