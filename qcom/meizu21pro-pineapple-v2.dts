@@ -12023,16 +12023,16 @@
 		};
 
 		mmio-sram@17D09400 {
-			#address-cells = <0x02>;
-			#size-cells = <0x02>;
+			#address-cells = <0x01>;
+			#size-cells = <0x01>;
 			compatible = "mmio-sram";
-			reg = <0x00 0x17d09400 0x00 0x400>;
-			ranges = <0x00 0x00 0x00 0x17d09400 0x00 0x400>;
+			reg = <0x17d09400 0x400>;
+			ranges = <0x00 0x17d09400 0x400>;
 			phandle = <0x3d3>;
 
 			scmi-shmem@0 {
 				compatible = "arm,scmi-shmem";
-				reg = <0x00 0x17d09400 0x00 0x400>;
+				reg = <0x00 0x400>;
 				phandle = <0xd8>;
 			};
 		};
