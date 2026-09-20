@@ -11593,6 +11593,7 @@
 
 			qcom,battery_charger {
 				compatible = "qcom,battery-charger";
+				meizu,wireless-reverse-status;
 				phandle = <0x3ce>;
 			};
 

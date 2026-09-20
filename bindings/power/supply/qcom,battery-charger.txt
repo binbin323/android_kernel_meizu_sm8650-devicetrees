@@ -62,6 +62,12 @@ information on "qcom,pmic_glink" device which is used in the example below.
 		    wireless power supply will be skipped. It should be defined
 		    for boards where wireless charging is not supported.
 
+- meizu,wireless-reverse-status:
+	Usage: optional
+	Value type: <bool>
+	Definition: Indicates that wireless firmware supports Meizu reverse
+		    charging status through PMIC Glink property 33.
+
 = EXAMPLE
 
 &soc {
