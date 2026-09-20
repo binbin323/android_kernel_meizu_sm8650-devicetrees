@@ -16703,6 +16703,7 @@
 				qts,trusted-touch-mode = "vm_mode";
 				panel = <0xcb>;
 				goodix,qts_en;
+				qts,suspend-on-lp;
 				goodix,touch-type = "primary";
 				iovdd-supply = <0xffffffff>;
 				avdd-supply = <0xffffffff>;

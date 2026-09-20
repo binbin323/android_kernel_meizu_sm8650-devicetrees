@@ -32,6 +32,8 @@ Optional properties:
         goodix,pen-enable;
  - goodix,firmware-name: set firmware file name, if not configured, use the default name.
  - goodix,config-name: set config file name, if not configured, use the default name.
+ - qts,suspend-on-lp: boolean, disabled by default. Treat early low-power blank
+   events like blank events so the touch driver can arm wake gestures.
 
 Example 1:
 	goodix-berlin@0 {
