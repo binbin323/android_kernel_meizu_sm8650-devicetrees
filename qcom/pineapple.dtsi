@@ -3503,6 +3503,11 @@
 		reg = <0x0 0xff800000 0x0 0x600000>;
 	};
 
+	ddr_region0_end_mem: ddr_region0_end_region@fffff000 {
+		no-map;
+		reg = <0x0 0xfffff000 0x0 0x1000>;
+	};
+
 	va_md_mem: va_md_mem_region {
 		compatible = "shared-dma-pool";
 		alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;

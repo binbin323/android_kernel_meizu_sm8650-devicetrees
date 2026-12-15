@@ -239,4 +239,8 @@
 		reg = <0x0 0xff800000 0x0 0x380000>;
 	};
 
+	ddr_region0_end_mem: ddr_region0_end_region@fffff000 {
+		no-map;
+		reg = <0x0 0xfffff000 0x0 0x1000>;
+	};
 };
